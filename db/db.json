@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "id": "b972d7e0-f5ce-44c8-94a5-fc0b8bfb2feb",
+      "name": "Hasan Yusuf",
+      "email": "hasanyusuf388@gmail.com",
+      "password": "$2a$10$OtuFBO6ahEQtOG.ql3uVQ.tJvPfnpNRiNJzAsk9TcFFQTQ/wHGm6a",
+      "createdAt": 1773278860381
+    }
+  ],
+  "conversations": [],
+  "messages": []
+}

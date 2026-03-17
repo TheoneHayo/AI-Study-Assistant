@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyAI — Your Learning Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ─── SIDEBAR ───────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🎓</div>
+        <span>StudyAI</span>
+      </div>
+      <button class="btn-new-chat" onclick="startNewChat()">
+        ✦ <span>New Conversation</span>
+      </button>
+    </div>
+
+    <div class="sidebar-conversations" id="conversationsList">
+      <!-- populated by JS -->
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-email" id="userEmail"></div>
+        </div>
+        <button class="btn-logout" onclick="logout()" title="Sign out">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CHAT ──────────────────────────────────── -->
+  <main class="chat-main">
+    <header class="chat-header">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="chat-title" id="chatTitle">Study Assistant</div>
+      <div class="header-badge">Powered by Groq</div>
+    </header>
+
+    <div class="messages-container" id="messages">
+
+      <!-- Welcome Screen -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-icon">🎓</div>
+        <h2>What do you want to learn today?</h2>
+        <p>Ask me anything — I'll explain it simply with clear examples and step-by-step breakdowns.</p>
+        <div class="suggestion-chips">
+          <div class="chip" data-prompt="Explain recursion in programming with a simple example">
+            💡 Explain recursion
+          </div>
+          <div class="chip" data-prompt="How does photosynthesis work? Give me a simple explanation with examples">
+            🌱 How does photosynthesis work?
+          </div>
+          <div class="chip" data-prompt="What is machine learning and how does it work?">
+            🤖 What is machine learning?
+          </div>
+          <div class="chip" data-prompt="Explain the difference between velocity and acceleration with examples">
+            ⚡ Velocity vs acceleration
+          </div>
+          <div class="chip" data-prompt="How do neural networks learn? Explain simply with examples">
+            🧠 How do neural networks learn?
+          </div>
+          <div class="chip" data-prompt="Explain Big O notation with examples">
+            📊 Big O notation
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─── INPUT ──────────────────────────────────────── -->
+    <div class="chat-input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="messageInput"
+          placeholder="Ask any question to study... (Enter to send, Shift+Enter for new line)"
+          rows="1"
+        ></textarea>
+        <button class="btn-send" id="sendBtn" onclick="sendMessage()">
+          ➤
+        </button>
+      </div>
+      <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+    </div>
+  </main>
+
+</div>
+
+<script src="scripts.js"></script>
+</body>
+</html>
