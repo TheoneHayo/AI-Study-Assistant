@@ -22,9 +22,7 @@
       </button>
     </div>
 
-    <div class="sidebar-conversations" id="conversationsList">
-      <!-- populated by JS -->
-    </div>
+    <div class="sidebar-conversations" id="conversationsList"></div>
 
     <div class="sidebar-footer">
       <div class="user-profile">
@@ -43,53 +41,50 @@
     <header class="chat-header">
       <button class="sidebar-toggle" id="sidebarToggle">☰</button>
       <div class="chat-title" id="chatTitle">Study Assistant</div>
+      <button class="btn-share" onclick="shareConversation()" title="Share conversation">🔗 Share</button>
       <div class="header-badge">Powered by Groq</div>
     </header>
 
     <div class="messages-container" id="messages">
-
       <!-- Welcome Screen -->
       <div class="welcome-screen" id="welcomeScreen">
         <div class="welcome-icon">🎓</div>
         <h2>What do you want to learn today?</h2>
-        <p>Ask me anything — I'll explain it simply with clear examples and step-by-step breakdowns.</p>
+        <p>Ask me anything, upload a document, or generate flashcards and quizzes from your study material.</p>
         <div class="suggestion-chips">
-          <div class="chip" data-prompt="Explain recursion in programming with a simple example">
-            💡 Explain recursion
-          </div>
-          <div class="chip" data-prompt="How does photosynthesis work? Give me a simple explanation with examples">
-            🌱 How does photosynthesis work?
-          </div>
-          <div class="chip" data-prompt="What is machine learning and how does it work?">
-            🤖 What is machine learning?
-          </div>
-          <div class="chip" data-prompt="Explain the difference between velocity and acceleration with examples">
-            ⚡ Velocity vs acceleration
-          </div>
-          <div class="chip" data-prompt="How do neural networks learn? Explain simply with examples">
-            🧠 How do neural networks learn?
-          </div>
-          <div class="chip" data-prompt="Explain Big O notation with examples">
-            📊 Big O notation
-          </div>
+          <div class="chip" data-prompt="Explain recursion in programming with a simple example">💡 Explain recursion</div>
+          <div class="chip" data-prompt="How does photosynthesis work? Give me a simple explanation with examples">🌱 How does photosynthesis work?</div>
+          <div class="chip" data-prompt="What is machine learning and how does it work?">🤖 What is machine learning?</div>
+          <div class="chip" data-prompt="Generate a PDF study guide on the basics of Python programming">📄 Generate a Python study guide</div>
+          <div class="chip" data-prompt="Explain Big O notation with examples">📊 Big O notation</div>
+          <div class="chip" data-prompt="Create a Word document explaining how the internet works">📝 How the internet works</div>
         </div>
       </div>
+    </div>
 
+    <!-- ─── FILE PREVIEW BAR ───────────────────────── -->
+    <div class="file-preview-bar hidden" id="filePreviewBar">
+      <span id="filePreviewName">📎 No file</span>
+      <div class="file-preview-actions">
+        <button onclick="generateFlashcards()" title="Generate flashcards">🃏 Flashcards</button>
+        <button onclick="generateQuiz()" title="Generate quiz">📝 Quiz</button>
+        <button onclick="clearFile()" title="Remove file">✕</button>
+      </div>
     </div>
 
     <!-- ─── INPUT ──────────────────────────────────────── -->
     <div class="chat-input-area">
       <div class="input-wrapper">
+        <button class="btn-attach" onclick="document.getElementById('fileInput').click()" title="Upload file">📎</button>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.txt,image/*" style="display:none" />
         <textarea
           id="messageInput"
-          placeholder="Ask any question to study... (Enter to send, Shift+Enter for new line)"
+          placeholder="Ask anything, or upload a PDF/DOCX/image... (Enter to send)"
           rows="1"
         ></textarea>
-        <button class="btn-send" id="sendBtn" onclick="sendMessage()">
-          ➤
-        </button>
+        <button class="btn-send" id="sendBtn" onclick="sendMessage()">➤</button>
       </div>
-      <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+      <p class="input-hint"><kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> new line · 📎 upload PDF, DOCX, images</p>
     </div>
   </main>
 
