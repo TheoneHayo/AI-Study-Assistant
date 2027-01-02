@@ -92,23 +92,6 @@ app.post('/api/login', async (req, res) => {
   } catch { res.status(500).json({ error: 'Server error' }); }
 });
 
-// ─── Password Reset ───────────────────────────────────
-app.post('/api/reset-password', async (req, res) => {
-  try {
-    const { email, name, newPassword } = req.body;
-    if (!email || !name || !newPassword)
-      return res.status(400).json({ error: 'All fields required' });
-    const user = db.get('users').find({ email }).value();
-    if (!user || user.name.toLowerCase() !== name.toLowerCase())
-      return res.status(401).json({ error: 'Name and email do not match our records' });
-    if (newPassword.length < 6)
-      return res.status(400).json({ error: 'Password must be at least 6 characters' });
-    const hashed = await bcrypt.hash(newPassword, 10);
-    db.get('users').find({ email }).assign({ password: hashed }).write();
-    res.json({ success: true });
-  } catch { res.status(500).json({ error: 'Server error' }); }
-});
-
 // ─── File Upload + Extract ────────────────────────────
 app.post('/api/upload', authMiddleware, upload.single('file'), async (req, res) => {
   try {

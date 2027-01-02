@@ -43,100 +43,46 @@
   </div>
 </div>
 
-<!-- Reset Password Modal -->
-<div id="resetModal" class="modal-overlay" style="display:none;">
+<!-- Password Recovery Notice -->
+<div id="forgotModal" class="modal-overlay" style="display:none;">
   <div class="modal-box">
-    <h3 class="modal-title">🔑 Reset Password</h3>
-    <p class="modal-message">Verify your identity to reset your password.</p>
-    <div class="error-msg" id="resetError"></div>
-    <div class="form-group" style="margin-bottom:14px;">
-      <label style="font-size:13px;color:var(--text-secondary);margin-bottom:6px;display:block;">Full Name (as registered)</label>
-      <input type="text" id="resetName" placeholder="Your full name" style="width:100%;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;" />
-    </div>
-    <div class="form-group" style="margin-bottom:14px;">
-      <label style="font-size:13px;color:var(--text-secondary);margin-bottom:6px;display:block;">Email Address</label>
-      <input type="email" id="resetEmail" placeholder="you@example.com" style="width:100%;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;" />
-    </div>
-    <div class="form-group" style="margin-bottom:20px;">
-      <label style="font-size:13px;color:var(--text-secondary);margin-bottom:6px;display:block;">New Password</label>
-      <input type="password" id="resetNewPassword" placeholder="At least 6 characters" style="width:100%;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;" />
-    </div>
+    <h3 class="modal-title">Password Recovery</h3>
+
+    <p class="modal-message">
+      Automatic password recovery is not currently available.
+      Please contact the person managing this StudyAI instance
+      for assistance.
+    </p>
+
     <div class="modal-actions">
-      <button class="modal-btn modal-cancel" onclick="document.getElementById('resetModal').style.display='none'">Cancel</button>
-      <button class="modal-btn modal-confirm" id="resetSubmitBtn" onclick="submitReset()">Reset Password</button>
+      <button
+        class="modal-btn modal-cancel"
+        onclick="document.getElementById('forgotModal').style.display='none'">
+        Close
+      </button>
     </div>
   </div>
 </div>
 
 <script src="auth.js"></script>
 <script>
-  // Forgot password
-  document.getElementById('forgotLink').addEventListener('click', (e) => {
+  const forgotLink = document.getElementById('forgotLink');
+  const forgotModal = document.getElementById('forgotModal');
+
+  forgotLink.addEventListener('click', (e) => {
     e.preventDefault();
-    document.getElementById('resetError').classList.remove('show');
-    document.getElementById('resetName').value = '';
-    document.getElementById('resetEmail').value = '';
-    document.getElementById('resetNewPassword').value = '';
-    const modal = document.getElementById('resetModal');
-    modal.style.display = 'flex';
-    requestAnimationFrame(() => modal.classList.add('show'));
+    forgotModal.style.display = 'flex';
+    requestAnimationFrame(() => forgotModal.classList.add('show'));
   });
 
-  document.getElementById('resetModal').addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) {
-      e.currentTarget.classList.remove('show');
-      setTimeout(() => e.currentTarget.style.display = 'none', 200);
+  forgotModal.addEventListener('click', (e) => {
+    if (e.target === forgotModal) {
+      forgotModal.classList.remove('show');
+      setTimeout(() => {
+        forgotModal.style.display = 'none';
+      }, 200);
     }
   });
-
-  async function submitReset() {
-    const name = document.getElementById('resetName').value.trim();
-    const email = document.getElementById('resetEmail').value.trim();
-    const newPassword = document.getElementById('resetNewPassword').value;
-    const errEl = document.getElementById('resetError');
-    const btn = document.getElementById('resetSubmitBtn');
-
-    errEl.classList.remove('show');
-    if (!name || !email || !newPassword) {
-      errEl.textContent = 'All fields are required.';
-      errEl.classList.add('show');
-      return;
-    }
-    if (newPassword.length < 6) {
-      errEl.textContent = 'Password must be at least 6 characters.';
-      errEl.classList.add('show');
-      return;
-    }
-
-    btn.disabled = true;
-    btn.innerHTML = '<span class="loading-spinner"></span>';
-
-    try {
-      const res = await fetch('/api/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, newPassword })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-
-      document.getElementById('resetModal').style.display = 'none';
-
-      // Show success
-      const successEl = document.getElementById('loginError');
-      successEl.style.background = 'rgba(78, 202, 139, 0.1)';
-      successEl.style.borderColor = 'rgba(78, 202, 139, 0.3)';
-      successEl.style.color = '#4eca8b';
-      successEl.textContent = '✅ Password reset successfully! You can now sign in.';
-      successEl.classList.add('show');
-    } catch (err) {
-      errEl.textContent = err.message;
-      errEl.classList.add('show');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Reset Password';
-    }
-  }
 </script>
 </body>
 </html>
